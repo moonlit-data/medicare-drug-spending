@@ -16,7 +16,12 @@ jobs:
       - name: Rebuild everything from the CMS files in data/raw
         run: python -m src.run_all
       - name: Published results must not change
-        # data/raw/MANIFEST.json is left out: it records the time of each run
-        run: git diff --exit-code -- results/ reports/ docs/
+        # charts are compared in the next step; data/raw/MANIFEST.json records the time of each run
+        run: git diff --exit-code -- results/ reports/ docs/ ':!results/charts'
+      - name: Published charts must not change
+        run: |
+          mkdir "$RUNNER_TEMP/published"
+          git archive HEAD results/charts | tar -x -C "$RUNNER_TEMP/published"
+          python tests/compare_charts.py "$RUNNER_TEMP/published/results/charts" results/charts
       - name: Tests
         run: python -m pytest tests/ -q -rs
