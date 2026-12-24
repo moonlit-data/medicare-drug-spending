@@ -1,5 +1,7 @@
 # Medicare Part D Drug Spending, 2020–2024
 
+[![tests](https://github.com/moonlit-data/medicare-drug-spending/actions/workflows/tests.yml/badge.svg)](https://github.com/moonlit-data/medicare-drug-spending/actions/workflows/tests.yml)
+
 `SQL (DuckDB) · Python · pandas · matplotlib · Plotly · pytest · data quality checks · interactive dashboard`
 
 Gross spending on Medicare Part D drugs grew from **$198.7B in 2020 to $288.7B in 2024** — a **+$90.0B (+45.3%)** increase on a full-market basis. This project decomposes that growth, drug by drug, into how much came from **more patients per drug**, **higher utilization**, **price**, and **newly listed drugs**, corrected for drugs that left the list — and it measures how exposed the total is to the CMS drug-price negotiation program.
@@ -82,8 +84,10 @@ Works on Linux and Windows (pathlib throughout; LF-only, rounded CSV/JSON output
 ## Tests
 
 ```bash
-python -m pytest tests/ -q     # no network needed
+python -m pytest tests/ -q     # 43 tests, no network needed
 ```
+
+[GitHub Actions](.github/workflows/tests.yml) runs them on every push, after rebuilding everything from the raw files and checking that the published results do not change.
 
 Covers: decomposition exactness to the cent (unit + full-dataset), survivor correction on fixture and real data, hand-made fixture with known answers, no double-counting of manufacturer rows, all 25 negotiation selections matched, deterministic byte-identical results across runs, and key numbers in README/report/dashboard tracing to `results/` files.
 

@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Rebuild everything from the CMS files in data/raw
+        run: python -m src.run_all
+      - name: Published results must not change
+        # data/raw/MANIFEST.json is left out: it records the time of each run
+        run: git diff --exit-code -- results/ reports/ docs/
+      - name: Tests
+        run: python -m pytest tests/ -q -rs
